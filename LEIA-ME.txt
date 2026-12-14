@@ -1,0 +1,33 @@
+APRENDER+  (HTML + CSS + JavaScript puro)
+=========================================
+
+COMO USAR
+  Dê dois cliques em index.html. Não precisa instalar nada nem ter servidor.
+
+CONTAS DE DEMONSTRAÇÃO (ou use os botões "Aluno/Tutor/Admin demo" na tela de login)
+  Aluno : joao@exemplo.com   / 12345678
+  Tutor : marina@exemplo.com / 12345678
+  Admin : admin@aprender.com / admin123
+
+ARQUIVOS
+  index.html        página única (as telas são montadas pelo JavaScript)
+  css/style.css     todo o visual
+  js/utils.js       formatação, datas, ícones e pequenos blocos de HTML
+  js/db.js          BANCO DE DADOS (localStorage) + dados iniciais
+  js/core.js        login/sessão, rotas (#/aluno...), modais, avisos, cabeçalho/rodapé
+  js/dash.js        layout dos painéis + formulário de PERFIL (admin, aluno e tutor)
+  js/public.js      início, busca, perfil do tutor/agendamento, login, comunidade, planos...
+  js/student.js     painel do aluno
+  js/tutor.js       painel do tutor
+  js/admin.js       painel do administrador
+  img/              imagens
+
+BANCO DE DADOS (js/db.js)
+  Tabelas gravadas no navegador: users, lessons, messages, requests, activities,
+  groups, posts, reports, withdrawals, sos, contacts.
+  API: db.all(t) db.get(t,id) db.insert(t,obj) db.update(t,id,obj) db.remove(t,id) db.reset()
+  No painel Admin > "Banco de dados" dá para exportar JSON e restaurar os dados de exemplo.
+
+OBSERVAÇÕES
+  - Os dados ficam só no navegador de quem usa (cada navegador tem o seu).
+  - Senhas em texto puro: aceitável só para demonstração. Em produção use um servidor com hash.

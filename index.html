@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aprender+ — Aprender melhor. Crescer juntos.</title>
+    <link rel="icon" href="img/favicon.png" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="modal"></div>
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+
+    <!-- Banco e utilitários -->
+    <script src="js/utils.js"></script>
+    <script src="js/db.js"></script>
+
+    <!-- Aplicação -->
+    <script src="js/core.js"></script>
+    <script src="js/dash.js"></script>
+    <script src="js/public.js"></script>
+    <script src="js/student.js"></script>
+    <script src="js/tutor.js"></script>
+    <script src="js/admin.js"></script>
+
+    <script>
+      (async function iniciarAplicacao() {
+        try {
+          await Promise.race([
+            initAuth(),
+            new Promise((_, rej) => setTimeout(() => rej(new Error("Tempo esgotado ao recuperar a sessão")), 8000)),
+          ]);
+        } catch (err) {
+          console.error("Erro ao iniciar a sessão:", err);
+        }
+        try {
+          render(true);
+        } catch (err) {
+          console.error("Erro ao desenhar a tela:", err);
+          document.getElementById("app").innerHTML =
+            '<div style="padding:24px;font-family:sans-serif"><h2>Ops, algo deu errado ao abrir a tela.</h2><p>Aperte F12, abra o Console e envie a mensagem de erro em vermelho.</p><pre style="white-space:pre-wrap;color:#b00">' +
+            String(err && err.stack ? err.stack : err) + "</pre></div>";
+        }
+      })();
+    </script>
+  </body>
+</html>
